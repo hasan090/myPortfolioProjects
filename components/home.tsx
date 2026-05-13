@@ -1,53 +1,73 @@
 
+import heroBanner from "../src/assets/images/homepage-hero-banner-1.webp";
+import restPlan from "../src/assets/images/4-Week-Nutrition-Reset-Plan.webp";
+import LifestyleNutritionPlan from "../src/assets/images/8-Week-Lifestyle-Nutrition-Plan.webp";
+import HealthTransformation from "../src/assets/images/12-Week-Health-Transformation.webp";
+
+
+const stats = [
+    { value: "1.2K +", label: "Happy Clients" },
+    { value: "10+", label: "Years Experience" },
+    { value: "98%", label: "Client Satisfaction" },
+];
+
 function Home() {
     return (
-        <div>
-            <div className="banner" style={{ backgroundImage: `url(../src/assets/images/homepage-hero-banner-1.webp)` }}>
-                <h1>
-                    Transform your health through personalized nutrition
-                </h1>
-                <p>
-                    Work with a certified nutrition coach to build sustainable eating habits. Get a custom plan designed for your goals and lifestyle.
-                </p>
-                <div className="banner_buttons">
-                    <a href="/program-details" className="btn btn-primary">Get Started</a>
-                    <a href="/program-details" className="btn btn-secondary">Learn More</a>
-                </div>
-                <div className="elementor-element elementor-element-df64bf8 e-flex e-con-boxed e-con e-child" data-id="df64bf8" data-element_type="container" data-e-type="container">
-                    <div className="e-con-inner">
-                        <div className="elementor-element elementor-element-de523f7 e-con-full animated-slow e-flex e-con e-child animated fadeInUp" data-id="de523f7" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;}">
-                            <div className="elementor-element elementor-element-3d733b9 elementor-widget-mobile__width-initial elementor-widget elementor-widget-counter" data-id="3d733b9" data-element_type="widget" data-e-type="widget" data-widget_type="counter.default">
-                                <div className="elementor-counter">
-                                    <div className="elementor-counter-title">Happy Clients</div>			<div className="elementor-counter-number-wrapper">
-                                        <span className="elementor-counter-number-prefix"></span>
-                                        <span className="elementor-counter-number" data-duration="2000" data-to-value="1.2" data-from-value="0" data-delimiter=",">1.2</span>
-                                        <span className="elementor-counter-number-suffix">K +</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="elementor-element elementor-element-786b330 elementor-widget-mobile__width-initial elementor-widget elementor-widget-counter" data-id="786b330" data-element_type="widget" data-e-type="widget" data-widget_type="counter.default">
-                                <div className="elementor-counter">
-                                    <div className="elementor-counter-title">Years Experience</div>			<div className="elementor-counter-number-wrapper">
-                                        <span className="elementor-counter-number-prefix"></span>
-                                        <span className="elementor-counter-number" data-duration="2000" data-to-value="10" data-from-value="0" data-delimiter=",">10</span>
-                                        <span className="elementor-counter-number-suffix">+</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="elementor-element elementor-element-0f06d51 elementor-widget-mobile__width-initial elementor-widget elementor-widget-counter" data-id="0f06d51" data-element_type="widget" data-e-type="widget" data-widget_type="counter.default">
-                                <div className="elementor-counter">
-                                    <div className="elementor-counter-title">Client Satisfaction</div>			<div className="elementor-counter-number-wrapper">
-                                        <span className="elementor-counter-number-prefix"></span>
-                                        <span className="elementor-counter-number" data-duration="2000" data-to-value="98" data-from-value="0" data-delimiter=",">98</span>
-                                        <span className="elementor-counter-number-suffix">%</span>
-                                    </div>
-                                </div>
-                            </div>
+        <>
+            <section className="hero-banner" style={{ backgroundImage: `url(${heroBanner})` }}>
+                <div className="hero-content">
+                    <div className="hero-copy">
+                        <h1>Transform Your Health Through Personalized Nutrition</h1>
+                        <p>
+                            Work with a certified nutrition coach to build sustainable eating habits. Get a custom plan designed for your goals and lifestyle.
+                        </p>
+                        <div className="hero-actions">
+                            <a href="/program-details" className="hero-btn hero-btn-primary">Get Started</a>
+                            <a href="/program-details" className="hero-btn hero-btn-secondary">Learn More</a>
                         </div>
                     </div>
+
+                    <div className="hero-stats" aria-label="Nutrivox results">
+                        {stats.map((stat) => (
+                            <div className="hero-stat" key={stat.label}>
+                                <strong>{stat.value}</strong>
+                                <span>{stat.label}</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </div>
+            </section>
+            <section className="NutritionCoachingPrograms">
+                <div className="programs-header">
+                    <h1 className="text-black">Nutrition Coaching Programs</h1>
+                    <p>Choose a focused plan that matches your goals, routine, and pace.</p>
+                </div>
+
+                <div className="plans">
+                    <div className="plan-card restPlan">
+                        <img src={restPlan} alt="4 Week Nutrition Reset Plan" />
+                        <h2 className="text-black">4 Week Nutrition Reset Plan</h2>
+                        <p className="text-black">This program focused on improving daily eating habits and building consistency.</p>
+                    </div>
+
+                    <div className="plan-card LifestyleNutritionPlan">
+                        <img src={LifestyleNutritionPlan} alt="8 Week Lifestyle Nutrition Plan" />
+                        <h2 className="text-black">8 Week Lifestyle Nutrition Plan</h2>
+                        <p className="text-black">A structured program to help establish balanced meals and sustainable routines.</p>
+                    </div>
+
+                    <div className="plan-card HealthTransformation">
+                        <img src={HealthTransformation} alt="12 Week Health Transformation" />
+                        <h2 className="text-black">12 Week Health Transformation</h2>
+                        <p className="text-black">A long-term coaching program designed for deeper nutrition improvements.</p>
+                    </div>
+                </div>
+                <div className="plans-actions">
+                    <a href="/coaching-plans" className="hero-btn hero-btn-primary">View Coaching Plans</a>
+                </div>
+            </section>
+            <hr></hr>
+        </>
     )
 }
 
